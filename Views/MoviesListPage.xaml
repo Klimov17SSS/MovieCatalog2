@@ -1,0 +1,66 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MovieCatalog.ViewModels"
+             xmlns:local="clr-namespace:MovieCatalog"
+             x:Class="MovieCatalog.Views.MoviesListPage"
+             x:DataType="vm:MovieListViewModel"
+             Title="Каталог фильмов"
+             BindingContext="{x:Static local:App.MainViewModel}"
+             BackgroundColor="#F4F6F8">
+
+    <CollectionView ItemsSource="{Binding Movies}"
+                SelectedItem="{Binding SelectedMovie, Mode=OneWayToSource}"
+                SelectionMode="Single"
+                Margin="10"
+                SelectionChanged="CollectionView_SelectionChanged">
+
+        <CollectionView.ItemTemplate>
+
+            <DataTemplate x:DataType="vm:MovieViewModel">
+
+                <SwipeView>
+
+                    <SwipeView.RightItems>
+
+                        <SwipeItems Mode="Execute">
+
+                            <SwipeItem
+            Text="Удалить"
+            BackgroundColor="IndianRed"
+            Command="{Binding Source={x:Static local:App.MainViewModel},
+                              Path=DeleteMovieCommand}"
+            CommandParameter="{Binding}" />
+
+                        </SwipeItems>
+
+                    </SwipeView.RightItems>
+
+                    <Border Stroke="LightGray"
+        StrokeThickness="1"
+        BackgroundColor="White"
+        Padding="15"
+        Margin="15">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+
+                            <Label Text="{Binding Studio}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </SwipeView>
+
+            </DataTemplate>
+
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>
